@@ -85,7 +85,7 @@ jobs:
 
       - name: Post Codex review
         if: ${{ steps.codex.outcome == 'success' }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           CODEX_REVIEW_CONFIG: .github/codex/review-config.json
           CODEX_REVIEW_PAYLOAD: ${{ steps.codex.outputs.final-message }}
