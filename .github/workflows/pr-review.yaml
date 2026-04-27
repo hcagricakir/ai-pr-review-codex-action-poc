@@ -6,14 +6,14 @@ on:
 
 jobs:
   codex-pr-review:
-    uses: hcagricakir/ai-pr-review-codex-workflows/.github/workflows/codex-pr-review.yaml@1a79484df8d57178008b218668cc36c12a251171
+    uses: hcagricakir/ai-pr-review-codex-workflows/.github/workflows/codex-pr-review.yaml@5cc8242d041bbed18304169132627d209b1ac818
     permissions:
       contents: read
       pull-requests: write
       issues: write
     with:
       reviewer_repo: hcagricakir/ai-pr-review-codex-workflows
-      reviewer_ref: 1a79484df8d57178008b218668cc36c12a251171
+      reviewer_ref: 5cc8242d041bbed18304169132627d209b1ac818
       extra_rules_path: .codex
       review_profile: strict
     secrets:
