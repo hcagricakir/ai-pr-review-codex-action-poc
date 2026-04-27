@@ -1,26 +1,26 @@
-# Java CRUD App
+# AI PR Review Codex Action PoC
 
-Small dependency-free Java CRUD application used to exercise GitHub Actions and Codex PR review.
+Spring Boot CRUD application used to exercise reusable GitHub Actions and Codex PR review.
 
 ## Requirements
 
 - JDK 21 or newer
+- Maven 3.9 or newer
 
 ## Run
 
 ```sh
-./scripts/run.sh
+mvn spring-boot:run
 ```
 
 ## Test
 
 ```sh
-./scripts/test.sh
+mvn test
 ```
 
 ## GitHub Actions
 
-- `Java CI` compiles the application and runs the lightweight test suite.
-- `Codex PR Review` runs `openai/codex-action@v1` on pull requests using `OPENAI_API_KEY`, `model: gpt-5.3-codex`, and `effort: medium`, then posts Codex findings as GitHub native inline review comments.
-- Codex review policy is versioned in `.github/codex/review-instructions.md`; edit that file to tune severity, scope, inline-comment behavior, and suggestion rules without changing the workflow.
-- Codex review runtime controls live in `.github/codex/review-config.json`, and operational notes are documented in `.github/codex/README.md`.
+- `CI` runs Maven tests.
+- `Codex PR Review` calls `hcagricakir/ai-pr-review-codex-workflows/.github/workflows/codex-pr-review.yaml@main`.
+- Repo-specific Codex review rules live in `.codex/repo-rules.md`.

@@ -1,6 +1,5 @@
-build/
-out/
-*.class
+target/
+.codex-runtime/
 .DS_Store
 .idea/
 *.iml

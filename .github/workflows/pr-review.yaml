@@ -1,0 +1,20 @@
+name: Codex PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  codex-pr-review:
+    uses: hcagricakir/ai-pr-review-codex-workflows/.github/workflows/codex-pr-review.yaml@main
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    with:
+      reviewer_repo: hcagricakir/ai-pr-review-codex-workflows
+      reviewer_ref: main
+      extra_rules_path: .codex
+      review_profile: strict
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
