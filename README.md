@@ -1,0 +1,24 @@
+# Java CRUD App
+
+Small dependency-free Java CRUD application used to exercise GitHub Actions and Codex PR review.
+
+## Requirements
+
+- JDK 21 or newer
+
+## Run
+
+```sh
+./scripts/run.sh
+```
+
+## Test
+
+```sh
+./scripts/test.sh
+```
+
+## GitHub Actions
+
+- `Java CI` compiles the application and runs the lightweight test suite.
+- `Codex PR Review` runs `openai/codex-action@v1` on pull requests using `OPENAI_API_KEY`, `model: gpt-5.3-codex`, and `effort: medium`, then posts the Codex feedback as a PR comment.
