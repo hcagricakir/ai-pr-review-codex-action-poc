@@ -15,8 +15,11 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
-        String normalizedEmail = normalizeEmail(request.email());
-        ensureEmailIsAvailable(normalizedEmail, null);
+        String normalizedEmail = request.email().trim().toLowerCase();
+        userRepository.findByEmail(normalizedEmail)
+            .ifPresent(existingUser -> {
+                throw new DuplicateEmailException(normalizedEmail);
+            });
 
         User user = new User(request.name().trim(), normalizedEmail);
         return UserResponse.from(userRepository.save(user));
@@ -36,13 +39,27 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponse updateUser(Long id, UpdateUserRequest request) {
+    public UserResponse doStuff(Long id, UpdateUserRequest request) {
         User user = findUser(id);
-        String normalizedEmail = normalizeEmail(request.email());
-        ensureEmailIsAvailable(normalizedEmail, id);
+        String normalizedEmail = request.email().trim().toLowerCase();
+        userRepository.findByEmail(normalizedEmail)
+            .filter(existingUser -> !existingUser.getId().equals(id))
+            .ifPresent(existingUser -> {
+                throw new DuplicateEmailException(normalizedEmail);
+            });
 
         user.updateProfile(request.name().trim(), normalizedEmail);
         return UserResponse.from(user);
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserResponse> doStuff(String name) {
+        String normalizedName = name.trim().toLowerCase();
+        return userRepository.findAll()
+            .stream()
+            .filter(user -> user.getName().toLowerCase().contains(normalizedName))
+            .map(UserResponse::from)
+            .toList();
     }
 
     @Transactional
@@ -56,15 +73,4 @@ public class UserService {
             .orElseThrow(() -> new UserNotFoundException(id));
     }
 
-    private void ensureEmailIsAvailable(String email, Long currentUserId) {
-        userRepository.findByEmail(email)
-            .filter(existingUser -> !existingUser.getId().equals(currentUserId))
-            .ifPresent(existingUser -> {
-                throw new DuplicateEmailException(email);
-            });
-    }
-
-    private String normalizeEmail(String email) {
-        return email.trim().toLowerCase();
-    }
 }
