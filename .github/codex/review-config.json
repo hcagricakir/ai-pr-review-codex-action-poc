@@ -1,0 +1,8 @@
+{
+  "maxInlineComments": 20,
+  "maxBodyCharacters": 1600,
+  "maxSuggestionCharacters": 2000,
+  "dedupe": true,
+  "failOnPostError": true,
+  "postUnanchoredFindings": true
+}

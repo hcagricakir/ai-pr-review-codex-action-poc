@@ -20,3 +20,13 @@ jobs:
 
       - name: Run tests
         run: ./scripts/test.sh
+
+      - name: Validate Codex review script
+        run: node --check .github/scripts/post-codex-review.js
+
+      - name: Test Codex review script
+        run: node .github/scripts/post-codex-review.test.js
+
+      - name: Validate Codex review configuration
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('.github/codex/review-config.json', 'utf8')); JSON.parse(require('fs').readFileSync('.github/codex/review-schema.json', 'utf8'));"
