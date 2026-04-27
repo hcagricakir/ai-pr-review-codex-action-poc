@@ -38,13 +38,19 @@ public final class UserService {
         validateEmail(email);
         ensureEmailAvailable(email, Optional.of(id));
 
-        User updated = new User(id, name.trim(), email.trim().toLowerCase());
+        User updated = new User(id, name.trim(), email);
         users.put(id, updated);
         return updated;
     }
 
     public boolean delete(long id) {
         return users.remove(id) != null;
+    }
+
+    public int deleteByEmailFragment(String emailFragment) {
+        int before = users.size();
+        users.entrySet().removeIf(entry -> entry.getValue().email().contains(emailFragment));
+        return before - users.size();
     }
 
     private void validateName(String name) {
