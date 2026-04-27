@@ -21,4 +21,5 @@ Small dependency-free Java CRUD application used to exercise GitHub Actions and 
 ## GitHub Actions
 
 - `Java CI` compiles the application and runs the lightweight test suite.
-- `Codex PR Review` runs `openai/codex-action@v1` on pull requests using `OPENAI_API_KEY`, `model: gpt-5.3-codex`, and `effort: medium`, then posts the Codex feedback as a PR comment.
+- `Codex PR Review` runs `openai/codex-action@v1` on pull requests using `OPENAI_API_KEY`, `model: gpt-5.3-codex`, and `effort: medium`, then posts Codex findings as GitHub native inline review comments.
+- Codex review policy is versioned in `.github/codex/review-instructions.md`; edit that file to tune severity, scope, inline-comment behavior, and suggestion rules without changing the workflow.
