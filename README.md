@@ -22,5 +22,5 @@ mvn test
 ## GitHub Actions
 
 - `CI` runs Maven tests.
-- `Codex PR Review` calls `hcagricakir/ai-pr-review-codex-workflows/.github/workflows/codex-pr-review.yaml@main`.
+- `Codex PR Review` calls the pinned reusable workflow from `hcagricakir/ai-pr-review-codex-workflows`.
 - Repo-specific Codex review rules live in `.codex/repo-rules.md`.
