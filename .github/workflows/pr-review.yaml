@@ -16,6 +16,6 @@ jobs:
       reviewer_ref: 52c0a0907fc085ad7906d690cbbf6d4b74ef797b
       extra_rules_path: .codex
       review_profile: strict
-      publisher_config: '{"invalidFindingBehavior":"fail"}'
     secrets:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      REVIEWER_REPO_TOKEN: ${{ secrets.REVIEWER_REPO_TOKEN }}
